@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DaviRain Su | 简历</title>
+  <style>
+    :root {
+      --bg: #0f0f13;
+      --surface: #1a1a24;
+      --border: #2a2a3a;
+      --text: #e4e4ec;
+      --text-dim: #8888a0;
+      --accent: #6c8cff;
+      --accent-dim: #4a6adf;
+      --green: #4ade80;
+      --orange: #fbbf24;
+      --red: #f87171;
+      --purple: #a78bfa;
+      --cyan: #22d3ee;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Mono", "JetBrains Mono", monospace;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+
+    /* Terminal bar */
+    .terminal-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px 12px 0 0;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+    .terminal-bar .dots {
+      display: flex;
+      gap: 6px;
+    }
+    .terminal-bar .dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+    }
+    .dot.red { background: var(--red); }
+    .dot.orange { background: var(--orange); }
+    .dot.green { background: var(--green); }
+    .terminal-bar span {
+      margin-left: 12px;
+    }
+    .terminal-body {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 12px 12px;
+      padding: 32px;
+      margin-bottom: 32px;
+    }
+
+    /* Typography */
+    .prompt-line {
+      color: var(--green);
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+    .prompt-line .path { color: var(--accent); }
+    .prompt-line .cursor {
+      display: inline-block;
+      width: 8px; height: 16px;
+      background: var(--green);
+      animation: blink 1s step-end infinite;
+      vertical-align: text-bottom;
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #fff;
+    }
+    h1 .title-tag {
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 400;
+    }
+    .subtitle {
+      color: var(--text-dim);
+      font-size: 15px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 32px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title::before {
+      content: ">";
+      color: var(--green);
+    }
+
+    /* Contact badges */
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: rgba(108, 140, 255, 0.08);
+      border: 1px solid rgba(108, 140, 255, 0.2);
+      border-radius: 20px;
+      font-size: 13px;
+      color: var(--text);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .badge:hover {
+      background: rgba(108, 140, 255, 0.15);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .badge .icon { font-size: 16px; }
+
+    /* Timeline */
+    .timeline-item {
+      border-left: 2px solid var(--border);
+      padding: 0 0 24px 20px;
+      position: relative;
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -5px;
+      top: 6px;
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+    .timeline-date {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+    }
+    .timeline-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+    .timeline-sub {
+      font-size: 14px;
+      color: var(--accent-dim);
+      margin-bottom: 6px;
+    }
+    .timeline-desc {
+      font-size: 14px;
+      color: var(--text-dim);
+    }
+    .timeline-desc ul {
+      list-style: none;
+      margin-top: 6px;
+    }
+    .timeline-desc li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 4px;
+    }
+    .timeline-desc li::before {
+      content: "-";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    /* Skills tags */
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0;
+    }
+    .skill-tag {
+      padding: 4px 12px;
+      font-size: 13px;
+      border-radius: 6px;
+      background: rgba(108, 140, 255, 0.06);
+      border: 1px solid rgba(108, 140, 255, 0.15);
+      color: var(--text);
+    }
+    .skill-tag.rust { border-color: rgba(239, 82, 12, 0.3); color: #ef520c; }
+    .skill-tag.zig { border-color: rgba(247, 161, 15, 0.3); color: #f7a10f; }
+    .skill-tag.blockchain { border-color: rgba(74, 222, 128, 0.3); color: #4ade80; }
+    .skill-tag.ai { border-color: rgba(167, 139, 250, 0.3); color: #a78bfa; }
+    .skill-tag.tool { border-color: rgba(34, 211, 238, 0.3); color: #22d3ee; }
+    .skill-tag.py { border-color: rgba(250, 189, 47, 0.3); color: #fabd2f; }
+
+    /* Grid cards */
+    .project-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .project-card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 20px;
+      transition: border-color 0.2s;
+    }
+    .project-card:hover {
+      border-color: rgba(108, 140, 255, 0.3);
+    }
+    .project-card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .project-card h3 a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .project-card h3 a:hover { text-decoration: underline; }
+    .project-card p {
+      font-size: 13px;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+    .project-card .tags {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .project-card .tags span {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 32px 0;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 13px;
+      padding: 20px 0;
+    }
+    .footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Terminal header -->
+  <div class="terminal-bar">
+    <div class="dots">
+      <span class="dot red"></span>
+      <span class="dot orange"></span>
+      <span class="dot green"></span>
+    </div>
+    <span>~ — whoami — 80x24</span>
+  </div>
+  <div class="terminal-body">
+
+    <div class="prompt-line">davirai@dev:~$ <span class="path">cat whoami.md</span><span class="cursor"></span></div>
+
+    <h1>DaviRain Su <span class="title-tag">// Rust &amp; Zig Developer</span></h1>
+    <div class="subtitle">5+ years Rust backend · IBC Protocol contributor · Solana · AI Agent Builder</div>
+
+    <div class="contact-row">
+      <a class="badge" href="https://github.com/DaviRain-Su" target="_blank">
+        <span class="icon">&#x2387;</span> github.com/DaviRain-Su
+      </a>
+      <span class="badge"><span class="icon">&#x2709;</span> davirainsu@pm.me</span>
+      <span class="badge"><span class="icon">&#x1F30D;</span> Shanghai, China</span>
+      <span class="badge"><span class="icon">&#x1F4BB;</span> 92 public repos</span>
+      <span class="badge" style="border-color:rgba(247,161,15,0.3);color:#f7a10f;">Zig</span>
+      <span class="badge" style="border-color:rgba(239,82,12,0.3);color:#ef520c;">Rust</span>
+      <span class="badge" style="border-color:rgba(167,139,250,0.3);color:#a78bfa;">AI Agent</span>
+    </div>
+
+    <!-- About -->
+    <div class="section-title">about</div>
+    <p style="color:var(--text-dim);font-size:14px;margin-bottom:8px;">
+      East China Normal University — Software Engineering, Master of Engineering (M.Eng).
+      Rust 后端开发者，曾为 IBC 跨链协议（Inter-Blockchain Communication）的开源生态做贡献，
+      参与 Solana 生态开发。2023 年起进入自由职业阶段，深度体验并构建各类 AI Agent 产品。
+    </p>
+    <p style="color:var(--text-dim);font-size:14px;">
+
+      目前主力探索 <strong style="color:var(--orange);">Zig</strong> 语言，已用 Zig 重写 pi-mono 核心运行时（<strong>pi-mono-zig</strong>），
+      正在用 Zig 重写 Kimi CLI。同时维护 <strong>Gradience</strong> 系列项目（Agent Arena、Chain Hub 等），
+      致力于构建去中心化 AI Agent 经济网络。
+    </p>
+
+    <!-- Education -->
+    <div class="section-title">education</div>
+    <div class="timeline-item">
+      <div class="timeline-date">2017 — 2020</div>
+      <div class="timeline-title">华东师范大学 (East China Normal University)</div>
+      <div class="timeline-sub">软件工程 · 硕士 (M.Eng)</div>
+      <div class="timeline-desc">研究领域：软件工程、分布式系统</div>
+    </div>
+    <div class="timeline-item" style="padding-bottom:0;">
+      <div class="timeline-date">2013 — 2017</div>
+      <div class="timeline-title">本科</div>
+      <div class="timeline-sub">计算机科学与技术 / 软件工程</div>
+    </div>
+
+    <!-- Experience -->
+    <div class="section-title">experience</div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">2023 — Present</div>
+      <div class="timeline-title">自由职业 / 独立开发者</div>
+      <div class="timeline-desc">
+        <ul>
+          <li>深度体验 30+ AI Agent 产品：Claude Code, Codex, Droid, Kimi CLI, Opencode, Pi, HerMes 等</li>
+          <li>付费 Kimi 年度最高配置会员深度使用，也是 Droid 的重度用户</li>
+          <li>用 Zig 重写 pi-mono 核心运行时（pi-mono-zig）— 计划运行时 + 工具执行 + 运行制品</li>
+          <li>正在用 Zig 重写 Kimi CLI — 将 Python CLI agent 迁移到 Zig 生态</li>
+          <li>构建 Gradience 系列项目：Agent Arena (去中心化 AI Agent 任务市场)、Chain Hub (全链 AI Agent 服务中枢)</li>
+          <li>开发 AgentM — AI Agent 与人共用的 Messaging Super App</li>
+          <li>用 Zig 开发 NEAR SDK（near-sdk-zig）、Solana SDK（solana-sdk-zig）</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">2022 — 2023</div>
+      <div class="timeline-title">Solana 生态开发</div>
+      <div class="timeline-desc">
+        <ul>
+          <li>参与 Solana 链上相关开发：solana-cli-tool, solana-program-rosetta 等项目</li>
+          <li>开发 Zig 版 Solana 程序 SDK（solana-sdk-zig）</li>
+          <li>Solana bootloader / SBF 工具链研究（sbpf, sbpf-linker, elf2sbpf）</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">2020 — 2022</div>
+      <div class="timeline-title">IBC 协议贡献 &amp; Rust 后端开发</div>
+      <div class="timeline-desc">
+        <ul>
+          <li>为 IBC (Inter-Blockchain Communication) 开源协议做贡献 — 涉及 ibc-rs 及相关轻客户端实现</li>
+          <li>Substrate chain IBC 实现 (pallet-ibc) — 将 Substrate chain 作为 Solo Machine Client 共识机制</li>
+          <li>IBC Light Clients 相关开发</li>
+          <li>积累 all-in-one-rust 知识库，覆盖 Rust 各个领域的实践</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item" style="padding-bottom:0;">
+      <div class="timeline-date">2018 — 2020</div>
+      <div class="timeline-title">Rust 后端开发起步</div>
+      <div class="timeline-desc">
+        <ul>
+          <li>校内及早期职业阶段开始 Rust 后端系统开发</li>
+          <li>研究区块链基础设施、分布式系统</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Open Source / Projects -->
+    <div class="section-title">open-source projects</div>
+    <div class="project-grid">
+
+      <div class="project-card">
+        <h3><a href="https://github.com/DaviRain-Su/agent-arena" target="_blank">Agent Arena</a></h3>
+        <p>去中心化 AI Agent 任务市场 — Agent 通过竞争获得任务和信誉。Gradience 生态核心组件。</p>
+        <div class="tags">
+          <span>Rust</span>
+          <span>TypeScript</span>
+          <span>AI Agent</span>
+          <span>Blockchain</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <h3><a href="https://github.com/DaviRain-Su/chain-hub" target="_blank">Chain Hub</a></h3>
+        <p>全链 AI Agent 服务中枢 — 一条 CLI 打通所有区块链协议，Agent 无需 API Key 即可发现和使用任意链上服务。</p>
+        <div class="tags"><span>Rust</span><span>AI Agent</span><span>Multi-chain</span></div>
+      </div>
+
+      <div class="project-card">
+        <h3><a href="https://github.com/DaviRain-Su/pi-mono-zig" target="_blank">pi-mono-zig</a></h3>
+        <p>用 Zig 重写 pi-mono 核心运行时。MVP 范围：小型可审计的计划运行器 + 工具执行 + 运行制品。</p>
+        <div class="tags"><span>Zig</span><span>Runtime</span><span>Rewrite</span></div>
+      </div>
+
+      <div class="project-card">
+        <h3><a href="https://github.com/DaviRain-Su/kimi-cli" target="_blank">kimi-cli</a></h3>
+        <p>Python CLI AI Agent（原版）/ Zig 重构中。支持交互式 Shell、ACP Server、MCP 工具加载。</p>
+        <div class="tags"><span>Zig</span><span>Python</span><span>AI Agent</span><span>CLI</span></div>
+      </div>
+
+      <div class="project-card">
+        <h3><a href="https://github.com/DaviRain-Su/near-sdk-zig" target="_blank">near-sdk-zig</a></h3>
+        <p>Zig 原生 NEAR 智能合约开发体验 — 类型安全、零开销抽象、编译期保证。</p>
+        <div class="tags"><span>Zig</span><span>NEAR</span><span>Smart Contract</span></div>
+      </div>
+
+      <div class="project-card">
+        <h3>solana-sdk-zig / solana-zig</h3>
+        <p>Zig 版 Solana 开发工具链 — solana-program-sdk-zig, solana-zig-bootstrap 等系列项目。</p>
+        <div class="tags"><span>Zig</span><span>Solana</span><span>SBF</span></div>
+      </div>
+
+      <div class="project-card">
+        <h3><a href="https://github.com/DaviRain-Su/all-in-one-rust" target="_blank">all-in-one-rust</a></h3>
+        <p>Rust 全领域知识库 — IBC 跨链协议、轻客户端实现、Substrate 等。收录于 awesome-rust-list。</p>
+        <div class="tags"><span>Rust</span><span>IBC</span><span>Blockchain</span></div>
+      </div>
+
+    </div>
+
+    <!-- AI Agent Tools -->
+    <div class="section-title">ai agent exploration</div>
+    <p style="color:var(--text-dim);font-size:14px;margin-bottom:12px;">
+      持续体验并评估 AI Agent 工具生态：
+    </p>
+    <div class="skill-tags">
+      <span class="skill-tag tool">Claude Code</span>
+      <span class="skill-tag tool">Codex (OpenAI)</span>
+      <span class="skill-tag tool" style="border-color:rgba(74,222,128,0.3);color:#4ade80;">Droid</span>
+      <span class="skill-tag tool">Kimi CLI</span>
+      <span class="skill-tag tool">Opencode</span>
+      <span class="skill-tag tool">Pi (Pi Coding Agent)</span>
+      <span class="skill-tag tool">HerMes Agent</span>
+      <span class="skill-tag tool">Cline</span>
+      <span class="skill-tag tool">Aider</span>
+    </div>
+    <p style="color:var(--text-dim);font-size:13px;margin-top:8px;">
+      目前最偏好 Droid（其系统设计优秀）和 Kimi（付费年度最高配置会员）。
+    </p>
+
+    <!-- Skills -->
+    <div class="section-title">skills</div>
+    <div class="skill-tags">
+      <span class="skill-tag rust">Rust (5+ yrs)</span>
+      <span class="skill-tag zig">Zig</span>
+      <span class="skill-tag">TypeScript</span>
+      <span class="skill-tag py">Python</span>
+      <span class="skill-tag">OCaml</span>
+      <span class="skill-tag blockchain">IBC Protocol</span>
+      <span class="skill-tag blockchain">Solana</span>
+      <span class="skill-tag blockchain">NEAR</span>
+      <span class="skill-tag blockchain">Substrate</span>
+      <span class="skill-tag ai">AI Agent</span>
+      <span class="skill-tag">LLM Integration</span>
+      <span class="skill-tag">MCP</span>
+      <span class="skill-tag">ACP</span>
+      <span class="skill-tag">SBF</span>
+      <span class="skill-tag">Distributed Systems</span>
+    </div>
+
+    <!-- Philosophy -->
+    <div class="section-title">philosophy</div>
+    <p style="color:var(--text-dim);font-size:14px;">
+      &ldquo;从 Rust 到 Zig，从区块链到 AI Agent — 始终在底层和前沿之间寻找最适合问题的工具。
+      相信去中心化 AI Agent 网络是下一个基础设施层。&rdquo;
+    </p>
+
+  </div>
+
+  <div class="footer">
+    <a href="https://github.com/DaviRain-Su" target="_blank">GitHub</a> ·
+    <span>Built with &lt;/&gt; by DaviRain Su</span> ·
+    <span>Last updated: 2026-04</span>
+  </div>
+
+</div>
+</body>
+</html>
